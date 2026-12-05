@@ -52,7 +52,7 @@ export function Chip({ children, tone = "plain" }: { children: ReactNode; tone?:
   return <span className={`chip chip--${tone}`}>{children}</span>;
 }
 
-export function Loading({ label = "Loading from the backend…" }: { label?: string }) {
+export function Loading({ label = "Getting the data ready…" }: { label?: string }) {
   return (
     <div className="state state--loading" role="status">
       <span className="spinner" aria-hidden="true" />
