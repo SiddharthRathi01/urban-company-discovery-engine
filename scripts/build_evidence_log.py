@@ -124,40 +124,41 @@ font_face = "".join(f'@font-face{{font-family:"{fam}";src:url("{(FONTS / file).a
                     for fam, file in (("Manrope", "manrope-latin-wght-normal.woff2"), ("Inter", "inter-latin-wght-normal.woff2")) if (FONTS / file).exists())
 
 CSS = font_face + """
-@page { size: A4; margin: 15mm 14mm 17mm 14mm; @bottom-left { content: "AI Evidence Log  ·  Urban Company Discovery Engine"; font: 500 7.6pt Inter, Arial, sans-serif; color: #6b7c80; } @bottom-right { content: "Page " counter(page); font: 600 7.6pt Inter, Arial, sans-serif; color: #0e7c7b; } }
-:root { --teal:#0e7c7b; --teal2:#14b8a6; --mint:#e7f6f3; --coral:#f2735b; --sun:#f5b83d; --green:#20a464; --rose:#e5484d; --ink:#1d2b33; --soft:#5d6f76; --line:#dbe8e5; --paper:#fbfdfc; }
+@page { size: A4; margin: 15mm 14mm 17mm 14mm; @bottom-left { content: "AI Evidence Log  ·  Urban Company Discovery Engine"; font: 500 8.2pt Inter, Arial, sans-serif; color: #5d6f76; } @bottom-right { content: "Page " counter(page); font: 600 8.2pt Inter, Arial, sans-serif; color: #2E6B68; } }
+:root { --teal:#2E6B68; --teal2:#5BA39D; --mint:#EAF2F0; --coral:#D9825A; --sun:#E9B04B; --green:#20a464; --rose:#e5484d; --ink:#1d2b33; --soft:#5d6f76; --line:#D9E6E3; --paper:#FCFDFC; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font: 400 9.3pt/1.6 Inter, 'Segoe UI', Arial, sans-serif; color: var(--ink); margin: 0; }
+body { font: 400 9.5pt/1.55 Inter, 'Segoe UI', Arial, sans-serif; color: var(--ink); margin: 0; }
 h1, h2, h3, .kpi b, .tile b, .exh b { font-family: Manrope, Inter, Arial, sans-serif; }
-.cover { margin: -15mm -14mm 6mm; padding: 15mm 14mm 9mm; color: #fff; background: linear-gradient(125deg, #0b5f5e 0%, #0e7c7b 45%, #13a596 100%); position: relative; }
-.cover .eb { font-size: 7.8pt; letter-spacing: .24em; text-transform: uppercase; color: #bff0e8; font-weight: 700; }
-.cover h1 { font-size: 31pt; line-height: 1.05; margin: 3mm 0 1.5mm; font-weight: 800; letter-spacing: -.02em; }
-.cover h1 span { color: #ffd38a; }
-.cover p { margin: 0; color: #dff6f1; font-size: 10.4pt; }
-.cover .live { display: inline-block; margin-top: 3.2mm; padding: 1.2mm 3.4mm; border-radius: 99px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); color: #fff; font-weight: 600; font-size: 8.6pt; text-decoration: none; }
-.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 6mm; }
-.kpi { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.26); border-radius: 3.2mm; padding: 3mm 3.4mm; }
-.kpi b { display: block; font-size: 17pt; font-weight: 800; letter-spacing: -.02em; } .kpi small { color: #d6f3ed; font-size: 7.6pt; }
-h2 { display: flex; align-items: center; gap: 2.6mm; font-size: 13.6pt; font-weight: 800; color: var(--ink); margin: 8mm 0 2.4mm; padding-bottom: 1.8mm; border-bottom: 1.6px solid var(--line); break-after: avoid; letter-spacing: -.01em; }
+.cover { margin: 0 0 7mm; padding: 10mm 10mm 9mm; color: #fff; border-radius: 5mm; background: linear-gradient(125deg, #234F4D 0%, #2E6B68 55%, #3E817B 100%); }
+.cover .eb { font-size: 8.6pt; letter-spacing: .22em; text-transform: uppercase; color: #F6C9AD; font-weight: 700; }
+.cover h1 { font-size: 32pt; line-height: 1.05; margin: 3mm 0 2mm; font-weight: 800; letter-spacing: -.02em; }
+.cover h1 span { color: #F6C9AD; }
+.cover p { margin: 0; color: #E6F1EF; font-size: 11pt; }
+.cover .live { display: inline-block; margin-top: 4mm; padding: 1.4mm 4mm; border-radius: 99px; background: #FFFFFF; border: 0; color: #2E6B68; font-weight: 700; font-size: 9.2pt; text-decoration: none; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2mm; margin-top: 7mm; }
+.kpi { background: #FFFFFF; border-top: 1.4mm solid #D9825A; border-radius: 2.4mm; padding: 3.2mm 3.4mm 3.4mm; color: #1d2b33; }
+.kpi b { display: block; font-size: 20pt; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: #2E6B68; margin-bottom: 1mm; } .kpi small { display: block; color: #3f5359; font-size: 8.8pt; line-height: 1.35; font-weight: 500; }
+h2 { display: flex; align-items: center; gap: 2.6mm; font-size: 14.4pt; font-weight: 800; color: var(--ink); margin: 8mm 0 2.6mm; padding-bottom: 1.8mm; border-bottom: 1.6px solid var(--line); break-after: avoid; letter-spacing: -.01em; }
 h2 .no { display: inline-grid; place-items: center; width: 7mm; height: 7mm; border-radius: 2mm; color: #fff; font-size: 9.5pt; background: var(--coral); flex: none; }
-h3 { font-size: 10.6pt; font-weight: 800; color: var(--teal); margin: 4.2mm 0 1.4mm; break-after: avoid; }
+h3 { font-size: 11.4pt; font-weight: 800; color: var(--teal); margin: 4.2mm 0 1.4mm; break-after: avoid; }
 p { margin: 0 0 2mm; } ul { margin: 0 0 2.4mm; padding-left: 4.6mm; } li { margin-bottom: 1.3mm; } li::marker { color: var(--coral); }
-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 2mm 0 3.4mm; font-size: 8.7pt; break-inside: avoid; border: 1px solid var(--line); border-radius: 2.6mm; overflow: hidden; }
-th { background: var(--teal); color: #fff; text-align: left; padding: 2.1mm 2.6mm; font-weight: 600; font-size: 7.9pt; letter-spacing: .03em; }
-td { padding: 1.9mm 2.6mm; border-top: 1px solid var(--line); vertical-align: top; } tbody tr:nth-child(even) td { background: #f4faf8; } tbody tr:first-child td { border-top: 0; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 2mm 0 3.6mm; font-size: 9pt; break-inside: avoid; border: 1px solid var(--line); border-radius: 2.6mm; overflow: hidden; }
+th { background: var(--teal); color: #fff; text-align: left; padding: 2.1mm 2.6mm; font-weight: 600; font-size: 8.5pt; letter-spacing: .03em; }
+td { padding: 2.1mm 2.8mm; border-top: 1px solid var(--line); vertical-align: top; } tbody tr:nth-child(even) td { background: #F3F8F7; } tbody tr:first-child td { border-top: 0; }
 .bar { height: 2.2mm; border-radius: 99px; background: var(--mint); min-width: 26mm; } .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--teal2)); }
-table.conf td, table.conf th { text-align: center; font-size: 8.2pt; } table.conf td:first-child, table.conf th:first-child { text-align: left; } .hit { display: inline-block; min-width: 6mm; border-radius: 1.4mm; background: #dcf3e6; color: var(--green); font-weight: 800; }
+table.conf td, table.conf th { text-align: center; font-size: 8.8pt; } table.conf td:first-child, table.conf th:first-child { text-align: left; } .hit { display: inline-block; min-width: 6mm; border-radius: 1.4mm; background: #dcf3e6; color: var(--green); font-weight: 800; }
 .seg { display: flex; height: 7mm; border-radius: 99px; overflow: hidden; margin: 2.2mm 0 3mm; gap: .6mm; } .seg span { display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 9pt; font-family: Manrope, Inter, sans-serif; }
 .box { background: var(--mint); border-left: 1.4mm solid var(--teal); border-radius: 0 2.6mm 2.6mm 0; padding: 3mm 4mm; margin: 2.6mm 0 3.4mm; break-inside: avoid; }
 .box.amber { background: #fff6e3; border-left-color: var(--sun); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; break-inside: avoid; } .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0 3mm; }
 .tile { border: 1px solid var(--line); border-radius: 3mm; padding: 3mm 3.4mm; background: var(--paper); break-inside: avoid; } .tile b { display: block; font-size: 15pt; font-weight: 800; letter-spacing: -.02em; }
-.three .tile:nth-child(1) b { color: var(--green); } .three .tile:nth-child(2) b { color: #c98a10; } .three .tile:nth-child(3) b { color: var(--coral); } .tile small { color: var(--soft); font-size: 8pt; }
-.lab { font-size: 7.1pt; text-transform: uppercase; letter-spacing: .1em; color: var(--soft); font-weight: 700; margin: 2.4mm 0 .8mm; } .soft { color: var(--soft); font-size: 8.5pt; } .note { color: var(--soft); font-size: 8.3pt; font-style: italic; margin: 1mm 0 .6mm; }
+.three .tile:nth-child(1) b { color: var(--green); } .three .tile:nth-child(2) b { color: #c98a10; } .three .tile:nth-child(3) b { color: var(--coral); } .tile small { color: var(--soft); font-size: 8.7pt; }
+.lab { font-size: 7.8pt; text-transform: uppercase; letter-spacing: .1em; color: var(--soft); font-weight: 700; margin: 2.4mm 0 .8mm; } .soft { color: var(--soft); font-size: 9pt; } .note { color: var(--soft); font-size: 8.9pt; font-style: italic; margin: 1mm 0 .6mm; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
 .ex { border: 1px solid var(--line); border-radius: 3.2mm; padding: 3.2mm 4mm 2.2mm; margin: 0 0 3.6mm; break-inside: avoid; background: var(--paper); } .exh { display: flex; justify-content: space-between; align-items: center; } .exh b { color: var(--ink); font-weight: 800; }
-.qt { color: #24434a; font-size: 9.1pt; }
-.pill { display: inline-block; padding: .6mm 2.6mm; border-radius: 99px; font-size: 7.5pt; font-weight: 700; } .pill.ok { background: #dcf3e6; color: var(--green); } .pill.mid { background: #fff0cf; color: #a86f00; } .pill.low { background: #fde3dd; color: #c4462f; }
+.qt { color: #24434a; font-size: 9.6pt; }
+.pill { display: inline-block; padding: .6mm 2.6mm; border-radius: 99px; font-size: 8.1pt; font-weight: 700; } .pill.ok { background: #dcf3e6; color: var(--green); } .pill.mid { background: #fff0cf; color: #a86f00; } .pill.low { background: #fde3dd; color: #c4462f; }
+.keep { break-inside: avoid; } table.split { break-inside: auto; } table.split tr { break-inside: avoid; } thead { display: table-header-group; }
 td a { white-space: nowrap; } a { color: var(--teal); font-weight: 700; text-decoration: none; border-bottom: 1px solid #a6d8d3; } code { font-family: Consolas, monospace; font-size: 8.1pt; background: var(--mint); padding: 0 1.2mm; border-radius: 1mm; }
 .llm { display: inline-block; font-size: 7.4pt; font-weight: 700; color: #c4462f; background: #fde3dd; border-radius: 99px; padding: .4mm 2.4mm; margin-left: 1.5mm; }
 """
@@ -222,25 +223,25 @@ body = f"""
 {table(["Return reading", "Reviews", "Share", "Stated", "Signalled", "Inferred"], ret_rows)}
 <p class="soft">These readings show what customers wrote, not their observed repeat-booking rates. {bs['Stated']['n']} reviews ({bs['Stated']['pct_of_dataset']}%) state the behaviour themselves, so the Stated and Signalled groups are the firmest evidence.</p>
 
-<h3>Grouping into themes</h3>
+<div class="keep"><h3>Grouping into themes</h3>
 <p>The problem and praise rules are grouped into {N_THEMES} themes. A review can belong to more than one theme, so the shares overlap.</p>
-{table(["Theme", "What it covers", "Reviews", "Share"], theme_rows)}
+{table(["Theme", "What it covers", "Reviews", "Share"], theme_rows)}</div>
 
 <h3>Prioritising opportunities</h3>
 <p>{N_OPPS} product opportunities are scored from 0 to 100. The score combines how many reviews mention the problem (25%), how unhappy those reviews are (20%), how strong the evidence is (20%), the link to leaving signals (20%) and an analyst impact judgement (15%). Each opportunity carries a product-manager brief. The top five:</p>
-{table(["Rank", "Opportunity", "Priority", "Score", "Recommendation"], opp_rows)}
+{table(["Rank", "Opportunity", "Priority", "Score", "Recommendation"], opp_rows, "split")}
 
 <h3>The live engine <span class="llm">LLM</span></h3>
 <p>The same engine also runs live. When a CSV is uploaded, an LLM reads each comment in small batches (sentiment, problem, return signal and one verbatim quote), the labels are grouped into themes, and the LLM drafts insights and opportunities. Counts, percentages and the Return / Non-Return class are calculated in code with the rules above, so the LLM supplies readings and wording and never the numbers. The live engine also runs the golden-set check in section 4 and writes the short answers in Ask Questions, each backed by quotes that are checked word for word against the review.</p>
 
 {sec(4, "Validation: human labels and engine results")}
 <p>To test the engine against human judgement, a golden set of {n_g} comments from the dataset ({E(src_text)}) was read and labelled by hand before the engine saw them: sentiment, Return / Non-Return and a short problem label. The engine then analysed the same {n_g} comments and its answers were compared with the hand labels, comment by comment.</p>
-{segbar([("Full match", mc["Full match"], "#20a464"), ("Partial match", mc["Partial match"], "#f5b83d"), ("Non-match", mc["Non-match"], "#f2735b")])}
+<div class="keep">{segbar([("Full match", mc["Full match"], "#20a464"), ("Partial match", mc["Partial match"], "#f5b83d"), ("Non-match", mc["Non-match"], "#f2735b")])}
 <div class="three">
   <div class="tile"><b>{mc['Full match']}</b><small>Full match: every label agrees</small></div>
   <div class="tile"><b>{mc['Partial match']}</b><small>Partial match: some labels agree</small></div>
   <div class="tile"><b>{mc['Non-match']}</b><small>Non-match: no label agrees</small></div>
-</div>
+</div></div>
 {table(["Measure", "Agreement", "Detail"], [["Sentiment", f'<b>{sc["agree"]} of {sc["compared"]} ({sc["agreement_pct"]:.0f}%)</b>', f'{sc["kappa"]} agreement beyond chance; {sc["agreement_pct_excluding_mixed"]:.0f}% when comments the human labelled Mixed are left out'], ["Return / Non-Return", f'<b>{rc["agree"]} of {rc["compared"]} ({rc["agreement_pct"]:.0f}%)</b>', f'{rc["kappa"]} agreement beyond chance'], ["Return / Non-Return, where both made a call", f'<b>{both_agree} of {rc["both_classified"]} ({rc["agreement_pct_when_both_classified"]:.0f}%)</b>', "Comments where neither the human nor the engine said Insufficient Evidence"]])}
 <div class="box"><b>How to read this.</b> {mc["Full match"]} of {n_g} comments ({pct(mc["Full match"], n_g)}) matched on every label, and {mc["Full match"] + mc["Partial match"]} of {n_g} ({pct(mc["Full match"] + mc["Partial match"], n_g)}) matched on at least one. <i>Agreement beyond chance</i> is a score where 0 means no better than guessing and 1 means perfect agreement; it counts only the agreement that guessing would not produce. The set is small and labelled by one person, so it shows where the engine and a reader agree and differ rather than giving an accuracy figure for every review.</div>
 <div class="grid2"><div><p class="lab">Sentiment: human (rows) and engine (columns)</p>{conf_table(sc["confusion"], sent_labels)}</div><div><p class="lab">Return / Non-Return: human (rows) and engine (columns)</p>{conf_table(rc["confusion"], ret_labels)}</div></div>
@@ -287,8 +288,8 @@ body = f"""
 
 {sec(9, "Where we rejected or corrected the AI, and why")}
 <p>These are the {len(non_full)} golden-set comments where the AI’s reading differed from the hand label. In {len(WHY)} of them we rejected or corrected the AI’s reading and kept the human one; the reason is given under each.</p>
-{"".join(card(r, i) for i, r in enumerate(non_full, 1))}
 <div class="box amber"><b>Keep in mind.</b> These are the comments that were not a full match in a {n_g}-comment sample. They show where a person and the engine read a comment differently; they are not a measure of how often the engine is wrong, and the labels are one person's reading.</div>
+{"".join(card(r, i) for i, r in enumerate(non_full, 1))}
 """
 
 doc = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AI Evidence Log: Urban Company Discovery Engine</title><style>{CSS}</style></head><body>{body}</body></html>'
