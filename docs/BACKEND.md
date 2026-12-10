@@ -6,9 +6,9 @@ Not in scope (Step 3 and later): Golden Set, human labels, accuracy/agreement te
 
 ## 1. How the analysis was produced (read this first)
 
-* Input: `output/urban_company_reviews_master.csv` – 2,069 reviews, 16 columns. 214 Insta Help reviews were removed from the Master sheet and CSV before analysis
-  (kept, with full text, on the `Excluded Records` sheet of the workbook). Counts of the removal are in `analysis/overview.json` (`dataset.insta_help_*`).
-* Method: **deterministic phrase rules** (23 issue codes, return-behaviour classes, alternatives, 14 unmet-need types) applied to title + text, then the matched
+* Input: `output/urban_company_reviews_master.csv` – 2,527 reviews, 16 columns. Entries that had no page of their own, and off-topic or out-of-scope items, were removed from the Master sheet and CSV before analysis
+  (kept, with full text, on the `Excluded Records` sheet of the workbook). The cleaning counts are in the `funnel` section of `analysis/trust.json`.
+* Method: **deterministic phrase rules** (26 phrase rules, 22 problems and 4 kinds of praise; return-behaviour classes, alternatives, 14 unmet-need types) applied to title + text, then the matched
   text was **read and curated by an analyst (Claude)**: return classes, alternatives, triggers, household and discovery evidence use hand-vetted review lists.
   All counts are computed in code; every quote is verified to be verbatim in the review text.
 * **No LLM produced these results.** Cloudflare Workers AI (section 8) powers the *live* features only: analysing uploaded CSVs and writing Ask answers. The precomputed Urban Company analysis was never replaced by AI-generated numbers.
@@ -35,9 +35,9 @@ Rebuild (never edits the master):
 | `segments.json` | by service category, city, source, household type, discovery channel, booking trigger – all with sample sizes | `CAT_*`, `CITY_*`, `SRC_*`, `HH01`, `DC01`, `TRG01` |
 | `unmet_needs.json` | 14 unmet needs with frequency, evidence, alternatives, return relevance, precision estimate | N01–N14 |
 | `opportunities.json` | 9 prioritised opportunities with scoring formula, hypotheses and success metrics | O1–O9 |
-| `evidence.json` | 330 verified quotes: review id, original id, source, URL, date, rating, full review text, what each supports | EV001… |
+| `evidence.json` | 370 verified quotes: review id, original id, source, URL, date, rating, full review text, what each supports | EV001… |
 | `limitations.json` | dataset biases and method limits | – |
-| `reviews.json` | all 2,069 reviews with their theme / issue / need / alternative / return labels | `record_id` (e.g. `GP-0245`) |
+| `reviews.json` | all 2,527 reviews with their theme / issue / need / alternative / return labels | `record_id` (e.g. `GP-0245`) |
 | `trust.json` | workflow stages, collection funnel, source coverage vs the brief, bias handling, validation numbers, golden-set status (not run) | S1–S8 |
 | `manifest.json` | generation time, master-file SHA-256, file sizes, ID scheme | – |
 
@@ -108,9 +108,9 @@ Architecture: `main.py` (app, CORS, request log with `X-Request-ID`, error handl
   (identical prompts are still served from the response cache). Jobs left running by a stopped server are marked failed at start-up.
 * Processors are pluggable (`backend/api/uploads/processor.py`): `cloudflare` (default when credentials are set) and `none`.
 
-## 5. Tests (`tests/`, 65 offline + 2 opt-in live)
+## 5. Tests (`tests/`, 74 offline + 2 opt-in live)
 
-* `test_analysis_data.py` – master is 2,069 rows × 16 columns with no Insta Help and no removed columns; manifest hash matches the master; `reviews.json` equals the master; every one of the 330
+* `test_analysis_data.py` – master is 2,527 rows × 16 columns with no removed columns; manifest hash matches the master; `reviews.json` equals the master; every one of the 370
   quotes is verbatim in its review and matches source, URL and date; every evidence and review reference resolves; ≤5 themes; counts consistent; behaviour classes partition the dataset; structure of findings, opportunities, questions.
 * `test_api.py` – envelope, pagination, filters, sorting, detail expansion, error codes, traceability from evidence → review → URL.
 * `test_uploads.py` – valid/invalid uploads, row-level issues, duplicates (in file, id, approved dataset, whole file), size limit, storage separation, job status, analysis untouched, plug-in processor and failure containment.

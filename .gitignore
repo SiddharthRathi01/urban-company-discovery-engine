@@ -27,3 +27,10 @@ scripts/chk_rating.py
 scripts/enc_check.py
 scripts/read_sample.py
 scripts/relevance_probe*.py
+
+# Private research material: never commit (survey, links, interviews)
+SUBMISSION_LINKS.md
+SURVEY_QUESTIONS.md
+create_survey_form.gs
+*interview*
+*Interview*
