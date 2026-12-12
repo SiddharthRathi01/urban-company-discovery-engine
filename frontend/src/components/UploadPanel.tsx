@@ -5,7 +5,7 @@ import type { LlmStatus } from "../api/types";
 import { useApi } from "../hooks/useApi";
 import { analyseTemp, validateFile, type Progress, type TempValidation } from "../utils/tempSession";
 import { num } from "../utils/format";
-import { Card, Kpi } from "./ui";
+import { Card, Chip, Kpi } from "./ui";
 
 /** Your own CSV: checked, read by the engine in short steps, and shown in this browser tab. Nothing is stored on the server. */
 export default function UploadPanel({ title = true }: { title?: boolean }) {
@@ -41,11 +41,10 @@ export default function UploadPanel({ title = true }: { title?: boolean }) {
       {title && <h2 className="panel__title">Analyse your own comments with AI</h2>}
       <Card accent="blue">
         {configured
-          ? <p className="callout">Your file is read by an LLM and shown on the next page. It is used for this visit only: <b>nothing is stored</b> on the server, nobody else can see it, and the result disappears when you close this tab. Results are AI-generated and every quote is checked against your file. Large files are limited to the first {val?.analysis_row_limit ?? 300} reviews.</p>
+          ? <div className="chips" aria-label="What you get from your file"><Chip tone="violet">Sentiment</Chip><Chip tone="blue">Themes</Chip><Chip tone="pos">Return / Non-Return</Chip><Chip tone="amber">Insights</Chip><Chip tone="mix">Opportunities</Chip><Chip>Quotes</Chip></div>
           : <p className="callout callout--amber">The AI provider is not configured on the backend, so files can be checked but <b>not analysed</b>.</p>}
         <div className="upload__row">
           <label className="btn btn--primary">Choose a CSV file<input ref={input} type="file" accept=".csv,text/csv" hidden disabled={busy} onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} /></label>
-          <span className="gcard__sub">Needs a review-text column (text, review, comment…). Optional: review_id, rating, date, source, source_url, city, category.</span>
         </div>
         {busy && !prog && <p className="gcard__sub">Checking your file…</p>}
         {err && <div className="state state--error" role="alert"><strong>{err.message}</strong>{err.items.map((x) => <span key={x}>{x}</span>)}</div>}

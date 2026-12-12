@@ -27,12 +27,12 @@ export function Section({ id, eyebrow, title, lede, children }: { id?: string; e
   );
 }
 
-export function PageHero({ eyebrow, title, lede, children }: { eyebrow: string; title: ReactNode; lede: ReactNode; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, lede, children }: { eyebrow: string; title: ReactNode; lede?: ReactNode; children?: ReactNode }) {
   return (
     <header className="phero">
       <p className="sec__eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
-      <p className="phero__lede">{lede}</p>
+      {lede && <p className="phero__lede">{lede}</p>}
       {children}
     </header>
   );

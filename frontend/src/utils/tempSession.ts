@@ -25,7 +25,7 @@ export async function validateFile(file: File): Promise<TempValidation> {
   return (await postForm<TempValidation>("/temp/uploads/validate", form)).data;
 }
 
-/** Reads the comments a few at a time (two requests at once), then groups them and writes the insights. Returns the id of the stored-in-tab result. */
+/** Reads the comments a few at a time (four requests at once), then groups them and writes the insights. Returns the id of the stored-in-tab result. */
 export async function analyseTemp(v: TempValidation, progress: Progress): Promise<string> {
   const id = `tmp-${Math.random().toString(36).slice(2, 10)}`;
   const size = Math.max(1, v.rows_per_request);
@@ -43,7 +43,7 @@ export async function analyseTemp(v: TempValidation, progress: Progress): Promis
       progress("extraction", done, chunks.length, `${Math.min(done * size, v.rows.length)} of ${v.rows.length} comments read`);
     }
   }
-  await Promise.all([worker(), worker()]);
+  await Promise.all([worker(), worker(), worker(), worker()]);
   progress("themes", 0, 1, "Grouping the comments into themes and writing insights");
   const out = (await postJson<{ analysis: UploadAnalysis; reviews: UploadAnalysisReview[] }>("/temp/uploads/summarise", {
     rows: v.rows, records: records.flat(), session: id, filename: v.filename, rows_in_file: v.summary.rows_in_file, usage_parts: usage,
