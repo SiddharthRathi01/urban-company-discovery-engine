@@ -107,7 +107,7 @@ def build(generated_at, n_quotes, precision, sub_names):
         "urls": {"individually_verified": verified_urls, "reddit_permalinks_unverified": reddit_links, "missing": 0, "note": "Every review links to its own page; the text of most was opened and matched against that page."},
         "rule_precision": [{"issue": sub_names.get(k, k), "code": k, "precision_pct": int(v * 100)} for k, v in precision.items()],
         "rule_precision_note": "Share of 6-8 randomly read matches per rule that really showed the issue. A spot-check, not a full accuracy test.",
-        "tests": {"automated_tests": 75, "covers": "master dataset shape, quotes verbatim, every ID resolves, API contract, upload validation"},
+        "tests": {"automated_tests": 74, "covers": "master dataset shape, quotes verbatim, every ID resolves, API contract, upload validation"},
     }
     golden = {"status": "not_run", "title": "Golden set (hand-labelled comparison)",
               "note": "A hand-labelled golden set, human agreement scores and accuracy tests belong to Step 3 and have not been run. No accuracy figure is claimed on this site."}
